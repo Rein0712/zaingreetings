@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, My Crush! ❤️</title>
+    <style>
+        :root {
+            --base-size: 1vw;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #ffb3c1;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            padding: 2vmax;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        h1 {
+            color: #c73737;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin: 0 0 4vh 0;
+            line-height: 1.2;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 4vmin;
+            justify-content: center;
+            margin-top: 4vh;
+            position: relative;
+            width: 100%;
+        }
+
+        button {
+            padding: clamp(12px, 2vh, 20px) clamp(20px, 4vw, 40px);
+            font-size: clamp(1rem, 2.5vmin, 1.5rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 25vw;
+            max-width: 200px;
+            height: clamp(40px, 8vmin, 60px);
+        }
+
+        #yesBtn {
+            background: #ff4d79;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        #noBtn {
+            background: #ff1a1a;
+            color: white;
+            position: fixed;
+            z-index: 2;
+            min-width: 25vw;
+            max-width: 200px;
+        }
+
+        .message {
+            display: none;
+            background: white;
+            padding: 4vmin;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 600px;
+            margin: 2vmin auto;
+            animation: fadeIn 1s;
+        }
+
+        .message h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin: 2vh 0;
+        }
+
+        .message p {
+            font-size: clamp(0.9rem, 2vmin, 1.2rem);
+            line-height: 1.6;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 20px;
+            color: #ff4d79;
+            font-weight: bold;
+        }
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d79;
+            font-size: clamp(12px, 3vmin, 24px);
+            animation: float 3s infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10vh) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (orientation: portrait) {
+            .container {
+                width: 85%;
+            }
+            button {
+                min-width: 40vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>🦋 Crush mo ko? 🦋</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes! 💖</button>
+            <button id="noBtn">No 😒</button>
+        </div>
+        <div class="message" id="message">
+            <h2>🎉 Yieee sabi na crush mo'ko eh! 🎂</h2>
+            <p>Hi Ry! Btw, happy happy birthday to youuu~ 🥳<br>
+            Ginawa q tong website na ito for u only HAHAHAHAH 😝<br>
+            Sounds crazy noh? 😆<br><br>
+            Wish q sayo: Good health, be yourself always,<br>
+            be confident and stay kind! 💝</p>
+            <p class="signature">from: Wookie 🐾</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const message = document.getElementById('message');
+        const hearts = document.getElementById('hearts');
+
+        function getRandomPosition() {
+            const buttonRect = noBtn.getBoundingClientRect();
+            const maxX = window.innerWidth - buttonRect.width - 20;
+            const maxY = window.innerHeight - buttonRect.height - 20;
+            
+            return {
+                x: Math.max(20, Math.random() * maxX),
+                y: Math.max(20, Math.random() * maxY)
+            };
+        }
+
+        function moveNoButton() {
+            const pos = getRandomPosition();
+            noBtn.style.left = pos.x + 'px';
+            noBtn.style.top = pos.y + 'px';
+        }
+
+        // Initial random position
+        moveNoButton();
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', moveNoButton);
+
+        yesBtn.addEventListener('click', () => {
+            document.querySelector('.buttons').style.display = 'none';
+            message.style.display = 'block';
+            noBtn.style.display = 'none';
+            createHearts();
+        });
+
+        function createHearts() {
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                hearts.appendChild(heart);
+            }
+        }
+
+        window.addEventListener('resize', moveNoButton);
+    </script>
+</body>
+</html>
